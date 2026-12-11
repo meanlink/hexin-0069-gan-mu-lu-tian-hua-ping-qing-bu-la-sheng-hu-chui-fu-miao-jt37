@@ -1,4 +1,4 @@
-from domain.training import examples
+from domain.training import card_examples, examples
 
 
 def seed(conn):
@@ -10,4 +10,10 @@ def seed(conn):
         cursor.executemany(
             """INSERT INTO sag_examples(ref,span_cm,fabric_g,droop_mm) VALUES (%s,%s,%s,%s)
                ON CONFLICT (ref) DO NOTHING""", list(examples()),
+        )
+        cursor.executemany(
+            """INSERT INTO sag_cards(ref,position,span_cm,fabric_g,droop_mm)
+               VALUES (%s,%s,%s,%s,%s) ON CONFLICT (ref) DO NOTHING""",
+            [(ref, position, length, weight, sag)
+             for position, (ref, length, weight, sag) in enumerate(card_examples(), 1)],
         )
